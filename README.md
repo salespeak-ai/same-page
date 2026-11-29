@@ -1,6 +1,6 @@
 # Same Page
 
-Same Page checks whether your company says the same thing everywhere. Give it your website. It reads your public pages, shows where two of them disagree (both passages quoted word for word, both linked), asks which version is right, and writes the exact wording to change.
+Same Page by Salespeak finds where your company's website contradicts itself. Give it your website. It reads your public pages, shows where two of them disagree (both passages quoted word for word, both linked), asks which version is right, and writes the exact wording to change.
 
 It runs inside the AI assistant you already use: ChatGPT, Claude, Grok, or any agent that can load a skill and fetch web pages.
 
