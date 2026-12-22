@@ -8,5 +8,8 @@
   },
   "homepage": "https://salespeak.ai/same-page/",
   "repository": "https://github.com/salespeak-ai/same-page",
+  "supportUrl": "https://github.com/salespeak-ai/same-page/issues",
+  "privacyPolicyUrl": "https://salespeak.ai/privacy-policy/#same-page",
+  "termsOfServiceUrl": "https://salespeak.ai/terms-of-service/",
   "license": "MIT"
 }
