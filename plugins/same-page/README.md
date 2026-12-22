@@ -12,7 +12,7 @@ Same Page is free and in public beta. It can miss issues, so a short report is n
 
 ## What it reads and sends
 
-- This plugin is one written skill. It has no code, hooks, MCP server or account.
+- This plugin is one written skill. It has no code, no server and no account.
 - Claude fetches public pages of the website you name, up to 12 at first and up to 20 more if you ask. When you fix a finding, it can read up to 8 more to look for the same wrong version.
 - It does not read logged-in pages, your files or internal documents.
 - It does not edit your website, contact anyone or send your results anywhere. Nothing goes to Salespeak.
