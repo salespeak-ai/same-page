@@ -2,7 +2,7 @@
 
 Same Page by Salespeak finds where your company's website contradicts itself. Give it your website. It reads your public pages, shows where two of them disagree (both passages quoted word for word, both linked), asks which version is right, and writes the exact wording to change.
 
-It runs inside the AI assistant you already use: ChatGPT, Claude, Grok, or any agent that can load a skill and fetch web pages.
+It runs inside the AI assistant you already use: Claude, Grok, or any agent that can load a skill and fetch web pages.
 
 **Public beta.** Same Page checks the public pages it can access. It can miss issues, and it never changes your website.
 
@@ -10,11 +10,12 @@ It runs inside the AI assistant you already use: ChatGPT, Claude, Grok, or any a
 
 | Where | How |
 |---|---|
-| ChatGPT | Open the [Same Page GPT](https://chatgpt.com/g/g-6ad310b0eb848191a8349de53787991b-same-page) and type your website. Needs a ChatGPT account; logged-out visitors cannot chat with GPTs. |
 | Grok | Open the [Same Page bot](https://x.ai/bot/BrDgZVp_v3jBEUK7JMzvm), choose **Add to Grok Bot**, and type your website. |
 | Claude (claude.ai) | Download [`same-page-claude-skill.zip`](claude/same-page-claude-skill.zip), then in Claude open **Customize > Skills**, choose **Add > Upload skill**, and upload the zip. Start a new chat: "Check my company website: example.com". Claude loads the skill on its own. |
 | Claude Code | `/plugin marketplace add salespeak-ai/same-page`, then `/plugin install same-page@same-page`. |
 | Any other agent | Load [`same-page.md`](same-page.md) as the agent's instructions. The agent needs a tool that fetches a URL and returns the page text. |
+
+Same Page no longer runs in ChatGPT: OpenAI retired custom GPTs on December 11, 2026.
 
 ## What it does
 
@@ -42,7 +43,8 @@ Same Page is a set of instructions. The pages are fetched by the AI assistant yo
 | `same-page.md` | The whole protocol in one file, for any agent |
 | `skills/same-page/SKILL.md` | Agent Skill (Claude Code plugin, Claude, other skill-aware agents) |
 | `claude/same-page-claude-skill.zip` | The same skill, zipped for claude.ai upload |
-| `chatgpt/` | Custom GPT instructions and its knowledge file |
+| `plugins/same-page/` | The same skill as a plugin folder for the Claude plugin directory (kept in step by `scripts/sync_plugin_folder.py`) |
+| `chatgpt/` | Instructions and knowledge file of the retired custom GPT, kept for reference |
 | `grok/` | Grok Bot instructions and skills |
 
 ## Feedback

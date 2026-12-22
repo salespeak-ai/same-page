@@ -1,0 +1,12 @@
+{
+  "name": "same-page",
+  "description": "Same Page by Salespeak finds where your website contradicts itself, quotes both sides, and writes the wording to change. Free, public beta.",
+  "version": "0.1.1",
+  "author": {
+    "name": "Salespeak",
+    "email": "support@salespeak.ai"
+  },
+  "homepage": "https://salespeak.ai/same-page/",
+  "repository": "https://github.com/salespeak-ai/same-page",
+  "license": "MIT"
+}
