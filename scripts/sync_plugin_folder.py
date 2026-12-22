@@ -3,10 +3,10 @@
 
 The directory reads one plugin folder. The repository root also holds a zip and files for other
 assistants, and any zip in the submitted folder is held for a reviewer. So the submitted folder
-carries only the skill, the license, a manifest and its own README.
+carries only the skill, the license, a manifest, an icon and its own README.
 
 Copied from the root: skills/same-page/SKILL.md, LICENSE, and the version in plugin.json.
-Edited by hand in plugins/same-page: README.md and the description in plugin.json.
+Edited by hand in plugins/same-page: README.md, icon.png and the description in plugin.json.
 
     python3 scripts/sync_plugin_folder.py          copy from the root
     python3 scripts/sync_plugin_folder.py --check  exit 1 if anything is out of step
@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "same-page"
 COPIES = ["skills/same-page/SKILL.md", "LICENSE"]
 MANIFEST = Path(".claude-plugin") / "plugin.json"
-EXPECTED = {*COPIES, "README.md", MANIFEST.as_posix()}
+ICON = ".claude-plugin/icon.png"
+EXPECTED = {*COPIES, "README.md", MANIFEST.as_posix(), ICON}
 
 
 def main():

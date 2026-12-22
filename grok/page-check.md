@@ -52,7 +52,7 @@ For each feature you might compare, find its state on that page, in this order:
 
 1. **Text in the cell or row:** "Included", "Not included", "Not available", "-", "Up to 4 flow steps", "Add-on", "Contact sales". A dash or an empty cell means not included.
 2. **The icon and its label:** a checkmark means included; a cross, dash, lock or empty mark means not included. Read the icon's alt text, title, `aria-label` and screen-reader-only text ("Included", "Not available in this plan").
-3. **Element state in the HTML:** class names or attributes such as `disabled`, `--disabled`, `unavailable`, `inactive`, `excluded`, `not-included`, `muted`, `strikethrough`, `aria-disabled="true"`, `data-included="false"`, or an `<s>` / `<del>` wrapper. Items marked this way are not included, even though their text is present.
+3. **Element state in the HTML:** class names or attributes such as `disabled` (alone or as the ending of a longer class name), `unavailable`, `inactive`, `excluded`, `not-included`, `muted`, `strikethrough`, `aria-disabled="true"`, `data-included="false"`, or an `<s>` / `<del>` wrapper. Items marked this way are not included, even though their text is present.
 4. **Styling, when the HTML shows it:** inline strikethrough or reduced opacity on the item.
 5. **A tooltip or footnote** on the item that states availability.
 
