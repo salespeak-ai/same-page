@@ -1,0 +1,1 @@
+{"error": {"code": "unsupported_capability", "message": "This host cannot guarantee a run without saved state, so headless mode is not available."}}

@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Same Page evidence export",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_metadata", "findings", "requirement_results", "external_checks", "link_checks", "pdf_extractions", "summary"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "run_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "timestamp",
+        "target_domain",
+        "tool_version",
+        "mode",
+        "status",
+        "checklist_id",
+        "pages_fetched",
+        "pages_skipped",
+        "pages_failed",
+        "limitations"
+      ],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1},
+        "timestamp": {"type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"},
+        "target_domain": {"type": "string", "minLength": 1},
+        "tool_version": {"type": "string", "minLength": 1},
+        "mode": {"type": "string", "enum": ["interactive", "headless"]},
+        "status": {"type": "string", "enum": ["completed", "partial", "failed"]},
+        "checklist_id": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "pages_fetched": {"type": "array", "items": {"$ref": "#/$defs/page"}},
+        "pages_skipped": {"type": "array", "items": {"$ref": "#/$defs/page"}},
+        "pages_failed": {"type": "array", "items": {"$ref": "#/$defs/page"}},
+        "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "requirement_results": {"type": "array", "items": {"$ref": "#/$defs/requirement"}},
+    "external_checks": {"type": "array", "items": {"$ref": "#/$defs/external"}},
+    "link_checks": {"type": "array", "items": {"$ref": "#/$defs/link"}},
+    "pdf_extractions": {"type": "array", "items": {"$ref": "#/$defs/pdf"}},
+    "summary": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "scope", "legal_entity"],
+      "properties": {
+        "name": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "scope": {"type": "string", "enum": ["facility", "legal_entity", "company_wide", "unknown"]},
+        "legal_entity": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]}
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "final_url", "http_status", "reason", "retrieved_at", "content_type", "source_type", "coverage", "content_sha256"],
+      "properties": {
+        "url": {"type": "string", "format": "uri", "pattern": "^https?://"},
+        "final_url": {"anyOf": [{"type": "string", "format": "uri", "pattern": "^https?://"}, {"type": "null"}]},
+        "http_status": {"anyOf": [{"type": "integer", "minimum": 100, "maximum": 599}, {"type": "null"}]},
+        "reason": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "retrieved_at": {"anyOf": [{"type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"}, {"type": "null"}]},
+        "content_type": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "source_type": {"type": "string", "enum": ["first_party", "external_registry"]},
+        "coverage": {"type": "string", "enum": ["full", "partial", "none"]},
+        "content_sha256": {"anyOf": [{"type": "string", "pattern": "^[a-f0-9]{64}$"}, {"type": "null"}]}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quote", "source_url", "retrieved_at", "entity_or_facility", "evidence_source", "locator", "page_number", "temporal_context"],
+      "properties": {
+        "quote": {"type": "string", "minLength": 1},
+        "source_url": {"type": "string", "format": "uri", "pattern": "^https?://"},
+        "retrieved_at": {"type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"},
+        "entity_or_facility": {"$ref": "#/$defs/entity"},
+        "evidence_source": {"type": "string", "enum": ["first_party", "external_registry"]},
+        "locator": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "page_number": {"anyOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]},
+        "temporal_context": {"type": "string", "enum": ["current", "historical", "undated"]}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id",
+        "category",
+        "severity",
+        "entity_or_facility",
+        "requirement_ids",
+        "claims",
+        "checked_urls",
+        "description",
+        "confidence",
+        "recommended_verification"
+      ],
+      "properties": {
+        "finding_id": {"type": "string", "minLength": 1},
+        "category": {"type": "string", "enum": ["contradiction", "omission", "registry_mismatch", "stale_standard", "link_mismatch"]},
+        "severity": {"type": "string", "enum": ["high", "medium", "low", "info"]},
+        "entity_or_facility": {"$ref": "#/$defs/entity"},
+        "requirement_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+        "checked_urls": {"type": "array", "items": {"type": "string", "format": "uri", "pattern": "^https?://"}},
+        "description": {"type": "string", "minLength": 1},
+        "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
+        "recommended_verification": {"type": "string", "minLength": 1}
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "priority",
+        "entity_or_facility",
+        "status",
+        "reason_code",
+        "evidence_basis",
+        "claims",
+        "checked_urls",
+        "finding_ids",
+        "explanation",
+        "recommended_verification"
+      ],
+      "properties": {
+        "requirement_id": {"type": "string", "minLength": 1},
+        "priority": {"type": "string", "enum": ["mandatory", "preferred"]},
+        "entity_or_facility": {"$ref": "#/$defs/entity"},
+        "status": {"type": "string", "enum": ["verified", "contradicted", "missing_or_unverified", "ambiguous"]},
+        "reason_code": {
+          "type": "string",
+          "enum": [
+            "supported",
+            "explicit_conflict",
+            "conflicting_evidence",
+            "not_stated",
+            "source_unavailable",
+            "external_check_unavailable",
+            "insufficient_detail",
+            "unclear_scope"
+          ]
+        },
+        "evidence_basis": {"type": "string", "enum": ["external_registry", "first_party_only"]},
+        "claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+        "checked_urls": {"type": "array", "items": {"type": "string", "format": "uri", "pattern": "^https?://"}},
+        "finding_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "explanation": {"type": "string", "minLength": 1},
+        "recommended_verification": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]}
+      }
+    },
+    "external": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "check_id",
+        "kind",
+        "source_id",
+        "entity_or_facility",
+        "evidence_basis",
+        "status",
+        "first_party_claim",
+        "external_claims",
+        "record_identifier",
+        "current_edition",
+        "reference_as_of",
+        "explanation"
+      ],
+      "properties": {
+        "check_id": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "enum": ["registry", "standard_edition"]},
+        "source_id": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "entity_or_facility": {"$ref": "#/$defs/entity"},
+        "evidence_basis": {"type": "string", "enum": ["external_registry", "first_party_only"]},
+        "status": {
+          "type": "string",
+          "enum": ["match", "mismatch", "current", "superseded", "not_found", "ambiguous", "unavailable", "not_requested", "not_allowed"]
+        },
+        "first_party_claim": {"$ref": "#/$defs/claim"},
+        "external_claims": {"type": "array", "items": {"$ref": "#/$defs/claim"}},
+        "record_identifier": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "current_edition": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "reference_as_of": {"anyOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
+        "explanation": {"type": "string", "minLength": 1}
+      }
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "link_id",
+        "source_url",
+        "anchor_text",
+        "context_text",
+        "href",
+        "resolved_url",
+        "final_url",
+        "destination_title",
+        "destination_identifier",
+        "destination_entity",
+        "retrieved_at",
+        "status",
+        "reason",
+        "finding_ids"
+      ],
+      "properties": {
+        "link_id": {"type": "string", "minLength": 1},
+        "source_url": {"type": "string", "format": "uri", "pattern": "^https?://"},
+        "anchor_text": {"type": "string"},
+        "context_text": {"type": "string"},
+        "href": {"type": "string"},
+        "resolved_url": {"type": "string", "format": "uri", "pattern": "^https?://"},
+        "final_url": {"anyOf": [{"type": "string", "format": "uri", "pattern": "^https?://"}, {"type": "null"}]},
+        "destination_title": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "destination_identifier": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "destination_entity": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "retrieved_at": {"anyOf": [{"type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"}, {"type": "null"}]},
+        "status": {"type": "string", "enum": ["match", "mismatch", "unavailable", "not_checked"]},
+        "reason": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "finding_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "pdf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_url", "page_number", "field", "value", "claim"],
+      "properties": {
+        "source_url": {"type": "string", "format": "uri", "pattern": "^https?://"},
+        "page_number": {"type": "integer", "minimum": 1},
+        "field": {"type": "string", "enum": ["certificate_number", "issue_date", "effective_date", "expiry_date", "facility_name", "standard_edition"]},
+        "value": {"type": "string", "minLength": 1},
+        "claim": {"$ref": "#/$defs/claim"}
+      }
+    }
+  }
+}

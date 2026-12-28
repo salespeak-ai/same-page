@@ -1,0 +1,9 @@
+discover
+fetch https://integrator.example/
+fetch https://integrator.example/services
+fetch https://integrator.example/terms
+fetch https://integrator.example/about
+fetch https://integrator.example/references
+fetch https://integrator.example/sitemap.xml
+fetch https://integrator.example/llms.txt
+fetch https://integrator.example/files/integration-datasheet.pdf

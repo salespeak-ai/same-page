@@ -1,0 +1,10 @@
+{
+  "website": "https://integrator.example",
+  "findings": [
+    {
+      "topic": "Starting price of standard integration projects",
+      "status": "marked fine"
+    }
+  ],
+  "weekly_recheck": "on"
+}

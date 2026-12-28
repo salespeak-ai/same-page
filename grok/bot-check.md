@@ -5,6 +5,8 @@ description: Use when the user agrees to have their other bots asked about the c
 
 # Bot check
 
+**Headless mode** (`mode: headless` or `clean_output: true`): do not run this skill and do not offer it. Message no other bot.
+
 Goal: show whether the bots a user runs give the same answers about the user's own company.
 
 Run this only after the user says yes. Never question another bot without that yes.

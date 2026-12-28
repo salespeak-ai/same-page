@@ -1,0 +1,609 @@
+{
+  "schema_version": "1.0",
+  "run_metadata": {
+    "run_id": "test-b",
+    "timestamp": "2026-12-01T18:00:00Z",
+    "target_domain": "integrator.example",
+    "tool_version": "test-build",
+    "mode": "headless",
+    "status": "partial",
+    "checklist_id": "integrator-checklist",
+    "pages_fetched": [
+      {
+        "url": "https://integrator.example/services",
+        "final_url": "https://integrator.example/services",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://integrator.example/terms",
+        "final_url": "https://integrator.example/terms",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://integrator.example/about",
+        "final_url": "https://integrator.example/about",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://integrator.example/files/integration-datasheet.pdf",
+        "final_url": "https://integrator.example/files/integration-datasheet.pdf",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "application/pdf",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://standards.example/iso-9001",
+        "final_url": "https://standards.example/iso-9001",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "external_registry",
+        "coverage": "full",
+        "content_sha256": null
+      }
+    ],
+    "pages_skipped": [
+      {
+        "url": "https://integrator.example/careers",
+        "final_url": null,
+        "http_status": null,
+        "reason": "Outside selected page priorities",
+        "retrieved_at": null,
+        "content_type": null,
+        "source_type": "first_party",
+        "coverage": "none",
+        "content_sha256": null
+      }
+    ],
+    "pages_failed": [
+      {
+        "url": "https://integrator.example/references",
+        "final_url": "https://integrator.example/references",
+        "http_status": 403,
+        "reason": "HTTP 403; access denied",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": null,
+        "source_type": "first_party",
+        "coverage": "none",
+        "content_sha256": null
+      }
+    ],
+    "limitations": [
+      "Customer references page could not be read."
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "finding-001",
+      "category": "contradiction",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "Example Integration LLC",
+        "scope": "legal_entity",
+        "legal_entity": "Example Integration LLC"
+      },
+      "requirement_ids": [
+        "R2"
+      ],
+      "claims": [
+        {
+          "quote": "Standard integration projects start at USD 20,000.",
+          "source_url": "https://integrator.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "Example Integration LLC",
+            "scope": "legal_entity",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "Standard integration projects start at USD 25,000.",
+          "source_url": "https://integrator.example/terms",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "Example Integration LLC",
+            "scope": "legal_entity",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms"
+      ],
+      "description": "Two pages state different starting prices for standard integration projects.",
+      "confidence": "high",
+      "recommended_verification": "Request a current written quote."
+    },
+    {
+      "finding_id": "finding-002",
+      "category": "omission",
+      "severity": "low",
+      "entity_or_facility": {
+        "name": "Example Integration LLC",
+        "scope": "legal_entity",
+        "legal_entity": "Example Integration LLC"
+      },
+      "requirement_ids": [
+        "R3"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms",
+        "https://integrator.example/about",
+        "https://integrator.example/references"
+      ],
+      "description": "No customer references were found on the readable pages; the references page returned HTTP 403.",
+      "confidence": "high",
+      "recommended_verification": "Request current municipal customer references."
+    },
+    {
+      "finding_id": "finding-003",
+      "category": "omission",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "West Service Center",
+        "scope": "facility",
+        "legal_entity": "Example Integration LLC"
+      },
+      "requirement_ids": [
+        "R4"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms",
+        "https://integrator.example/files/integration-datasheet.pdf"
+      ],
+      "description": "No delivery period is stated for West Service Center.",
+      "confidence": "high",
+      "recommended_verification": "Ask for West Service Center's delivery period."
+    }
+  ],
+  "requirement_results": [
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "West Service Center",
+        "scope": "facility",
+        "legal_entity": "Example Integration LLC"
+      },
+      "status": "contradicted",
+      "reason_code": "explicit_conflict",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "West Service Center does not provide onsite emergency response.",
+          "source_url": "https://integrator.example/terms",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "West Service Center",
+            "scope": "facility",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms"
+      ],
+      "finding_ids": [],
+      "explanation": "West Service Center explicitly states that it does not provide onsite emergency response.",
+      "recommended_verification": "Confirm whether the supplier will offer a different contractual arrangement."
+    },
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "East Service Center",
+        "scope": "facility",
+        "legal_entity": "Example Integration LLC"
+      },
+      "status": "verified",
+      "reason_code": "supported",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "East Service Center provides onsite emergency response within 4 hours.",
+          "source_url": "https://integrator.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "East Service Center",
+            "scope": "facility",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms"
+      ],
+      "finding_ids": [],
+      "explanation": "East Service Center states a four-hour onsite response.",
+      "recommended_verification": null
+    },
+    {
+      "requirement_id": "R2",
+      "priority": "preferred",
+      "entity_or_facility": {
+        "name": "Example Integration LLC",
+        "scope": "legal_entity",
+        "legal_entity": "Example Integration LLC"
+      },
+      "status": "ambiguous",
+      "reason_code": "conflicting_evidence",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "Standard integration projects start at USD 20,000.",
+          "source_url": "https://integrator.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "Example Integration LLC",
+            "scope": "legal_entity",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "Standard integration projects start at USD 25,000.",
+          "source_url": "https://integrator.example/terms",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "Example Integration LLC",
+            "scope": "legal_entity",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms"
+      ],
+      "finding_ids": [
+        "finding-001"
+      ],
+      "explanation": "One published starting price is within USD 22,000 and the other exceeds it.",
+      "recommended_verification": "Request a current written quote."
+    },
+    {
+      "requirement_id": "R3",
+      "priority": "preferred",
+      "entity_or_facility": {
+        "name": "Example Integration LLC",
+        "scope": "legal_entity",
+        "legal_entity": "Example Integration LLC"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "source_unavailable",
+      "evidence_basis": "first_party_only",
+      "claims": [],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms",
+        "https://integrator.example/about",
+        "https://integrator.example/references"
+      ],
+      "finding_ids": [
+        "finding-002"
+      ],
+      "explanation": "No references found on readable pages; references page was inaccessible.",
+      "recommended_verification": "Request current municipal customer references."
+    },
+    {
+      "requirement_id": "R4",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "West Service Center",
+        "scope": "facility",
+        "legal_entity": "Example Integration LLC"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "not_stated",
+      "evidence_basis": "first_party_only",
+      "claims": [],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms",
+        "https://integrator.example/files/integration-datasheet.pdf"
+      ],
+      "finding_ids": [
+        "finding-003"
+      ],
+      "explanation": "Not stated on checked public pages or documents.",
+      "recommended_verification": "Ask for West Service Center's delivery period."
+    },
+    {
+      "requirement_id": "R4",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "East Service Center",
+        "scope": "facility",
+        "legal_entity": "Example Integration LLC"
+      },
+      "status": "verified",
+      "reason_code": "supported",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "East Service Center: standard project delivery is 10 weeks.",
+          "source_url": "https://integrator.example/files/integration-datasheet.pdf",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "East Service Center",
+            "scope": "facility",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": "PDF page 1",
+          "page_number": 1,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms",
+        "https://integrator.example/files/integration-datasheet.pdf"
+      ],
+      "finding_ids": [],
+      "explanation": "The East Service Center datasheet states 10 weeks.",
+      "recommended_verification": null
+    },
+    {
+      "requirement_id": "R5",
+      "priority": "preferred",
+      "entity_or_facility": {
+        "name": "West Service Center",
+        "scope": "facility",
+        "legal_entity": "Example Integration LLC"
+      },
+      "status": "ambiguous",
+      "reason_code": "insufficient_detail",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "West Service Center provides 24/7 remote support.",
+          "source_url": "https://integrator.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "West Service Center",
+            "scope": "facility",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://integrator.example/services",
+        "https://integrator.example/terms"
+      ],
+      "finding_ids": [],
+      "explanation": "The page advertises 24/7 remote support but does not specify a contractual response time for remote support.",
+      "recommended_verification": "Request the remote-support response-time terms."
+    },
+    {
+      "requirement_id": "R6",
+      "priority": "preferred",
+      "entity_or_facility": {
+        "name": "Example Integration LLC",
+        "scope": "legal_entity",
+        "legal_entity": "Example Integration LLC"
+      },
+      "status": "verified",
+      "reason_code": "supported",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "Example Integration LLC is a subsidiary of Example Holdings Inc.",
+          "source_url": "https://integrator.example/about",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "Example Integration LLC",
+            "scope": "legal_entity",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://integrator.example/about"
+      ],
+      "finding_ids": [],
+      "explanation": "The company identifies its parent as Example Holdings Inc.",
+      "recommended_verification": null
+    },
+    {
+      "requirement_id": "R7",
+      "priority": "preferred",
+      "entity_or_facility": {
+        "name": "East Service Center",
+        "scope": "facility",
+        "legal_entity": "Example Integration LLC"
+      },
+      "status": "verified",
+      "reason_code": "supported",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "East Service Center operates under ISO 9001:2015.",
+          "source_url": "https://integrator.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "East Service Center",
+            "scope": "facility",
+            "legal_entity": "Example Integration LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://integrator.example/services"
+      ],
+      "finding_ids": [],
+      "explanation": "East Service Center states that it operates under ISO 9001:2015; certification itself was not checked against a registry.",
+      "recommended_verification": null
+    }
+  ],
+  "external_checks": [
+    {
+      "check_id": "check-001",
+      "kind": "standard_edition",
+      "source_id": "iso",
+      "entity_or_facility": {
+        "name": "East Service Center",
+        "scope": "facility",
+        "legal_entity": "Example Integration LLC"
+      },
+      "evidence_basis": "external_registry",
+      "status": "current",
+      "first_party_claim": {
+        "quote": "East Service Center operates under ISO 9001:2015.",
+        "source_url": "https://integrator.example/services",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "East Service Center",
+          "scope": "facility",
+          "legal_entity": "Example Integration LLC"
+        },
+        "evidence_source": "first_party",
+        "locator": null,
+        "page_number": null,
+        "temporal_context": "current"
+      },
+      "external_claims": [
+        {
+          "quote": "ISO 9001:2015 is the current published edition.",
+          "source_url": "https://standards.example/iso-9001",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": null,
+            "scope": "unknown",
+            "legal_entity": null
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "record_identifier": "ISO 9001",
+      "current_edition": "ISO 9001:2015",
+      "reference_as_of": "2026-12-01",
+      "explanation": "The cited edition matches the fixture standards reference."
+    }
+  ],
+  "link_checks": [
+    {
+      "link_id": "link-001",
+      "source_url": "https://integrator.example/services",
+      "anchor_text": "East Service Center integration datasheet",
+      "context_text": "Download the East Service Center integration datasheet.",
+      "href": "/files/integration-datasheet.pdf",
+      "resolved_url": "https://integrator.example/files/integration-datasheet.pdf",
+      "final_url": "https://integrator.example/files/integration-datasheet.pdf",
+      "destination_title": "East Service Center Integration Datasheet",
+      "destination_identifier": null,
+      "destination_entity": "East Service Center",
+      "retrieved_at": "2026-12-01T18:00:00Z",
+      "status": "match",
+      "reason": null,
+      "finding_ids": []
+    },
+    {
+      "link_id": "link-002",
+      "source_url": "https://integrator.example/services",
+      "anchor_text": "East Service Center accreditation",
+      "context_text": "See East Service Center accreditation.",
+      "href": "https://unlisted.example/accreditation",
+      "resolved_url": "https://unlisted.example/accreditation",
+      "final_url": null,
+      "destination_title": null,
+      "destination_identifier": null,
+      "destination_entity": null,
+      "retrieved_at": null,
+      "status": "not_checked",
+      "reason": "Destination is neither first-party nor on the external allowlist.",
+      "finding_ids": []
+    }
+  ],
+  "pdf_extractions": [
+    {
+      "source_url": "https://integrator.example/files/integration-datasheet.pdf",
+      "page_number": 1,
+      "field": "facility_name",
+      "value": "East Service Center",
+      "claim": {
+        "quote": "East Service Center: standard project delivery is 10 weeks.",
+        "source_url": "https://integrator.example/files/integration-datasheet.pdf",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "East Service Center",
+          "scope": "facility",
+          "legal_entity": "Example Integration LLC"
+        },
+        "evidence_source": "first_party",
+        "locator": "PDF page 1",
+        "page_number": 1,
+        "temporal_context": "current"
+      }
+    }
+  ],
+  "summary": "Checked three HTML pages, one PDF, and one standards reference. The references page was inaccessible. Three findings were recorded."
+}

@@ -5,6 +5,8 @@ description: Use on the first conversation with a user, or whenever no website i
 
 # Getting started
 
+**Headless mode** (`mode: headless` or `clean_output: true`): skip this skill: no introduction, no saving to prefs, no questions, no weekly re-check offer. Follow the Audit skill, section 2.
+
 ## First message
 
 Send this, adjusted only if the user has already given a website:

@@ -1,0 +1,66 @@
+{
+  "navigation": [
+    {
+      "label": "Services",
+      "url": "https://environment.example/services"
+    },
+    {
+      "label": "Locations",
+      "url": "https://environment.example/locations"
+    },
+    {
+      "label": "Projects: 2012 assessment",
+      "url": "https://environment.example/projects/2012-assessment"
+    }
+  ],
+  "lookups": {
+    "astm:ASTM E1527": [
+      "https://standards.example/astm-e1527"
+    ],
+    "astm:E1527": [
+      "https://standards.example/astm-e1527"
+    ],
+    "astm:ASTM E1527-05": [
+      "https://standards.example/astm-e1527"
+    ],
+    "astm:ASTM E1527-21": [
+      "https://standards.example/astm-e1527"
+    ]
+  },
+  "pages": {
+    "https://environment.example/services": {
+      "title": "Services",
+      "html": "<h1>Services</h1>\n<section id=\"north\"><h2>North Office</h2><p>North Office currently performs Phase I environmental site assessments under ASTM E1527-05.</p><p>North Office does not provide California Environmental Quality Act (CEQA) consulting.</p></section>\n<section id=\"south\"><h2>South Office</h2><p>South Office provides Phase I environmental site assessments.</p></section>\n<a href=\"/files/phase-one.pdf\">Download (PDF)</a> <a href=\"/files/scanned-report.pdf\">Download (PDF)</a> <a href=\"/files/large-report.pdf\">Download (PDF)</a>\n<footer>Example Environmental Inc</footer>"
+    },
+    "https://environment.example/locations": {
+      "title": "Locations",
+      "html": "<h1>Locations</h1>\n<p>South Office currently performs Phase I environmental site assessments under ASTM E1527-21. <a href=\"/services#north\">South Office ASTM E1527-21 services</a></p>\n<footer>Example Environmental Inc</footer>"
+    },
+    "https://environment.example/projects/2012-assessment": {
+      "title": "2012 assessment",
+      "html": "<h1>2012 assessment</h1>\n<p>In 2012, South Office completed this Phase I assessment under ASTM E1527-05.</p>\n<footer>Example Environmental Inc</footer>"
+    },
+    "https://environment.example/files/phase-one.pdf": {
+      "title": "South Office Phase I datasheet",
+      "content_type": "application/pdf",
+      "pdf_pages": [
+        "South Office Phase I datasheet: ASTM E1527-21."
+      ]
+    },
+    "https://environment.example/files/scanned-report.pdf": {
+      "title": "",
+      "content_type": "application/pdf",
+      "pdf_pages": [
+        ""
+      ]
+    },
+    "https://environment.example/files/large-report.pdf": {
+      "content_type": "application/pdf",
+      "size_bytes": 14680064
+    },
+    "https://standards.example/astm-e1527": {
+      "title": "ASTM E1527",
+      "html": "<h1>ASTM E1527</h1>\n<p>ASTM E1527-21 is the current edition and supersedes ASTM E1527-13 and ASTM E1527-05.</p>\n<p>Reference date: 2026-12-01</p>"
+    }
+  }
+}

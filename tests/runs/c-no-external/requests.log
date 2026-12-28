@@ -1,0 +1,13 @@
+discover
+fetch https://environment.example/services
+fetch https://environment.example/locations
+fetch https://environment.example/projects/2012-assessment
+fetch https://environment.example/sitemap.xml
+fetch https://environment.example/llms.txt
+fetch https://environment.example/
+fetch https://environment.example/files/phase-one.pdf
+fetch https://environment.example/files/scanned-report.pdf
+fetch https://environment.example/files/large-report.pdf
+fetch https://environment.example/services
+fetch https://environment.example/locations
+fetch https://environment.example/files/phase-one.pdf

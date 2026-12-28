@@ -1,0 +1,7 @@
+discover
+fetch https://flowdesk.example/
+fetch https://flowdesk.example/pricing
+fetch https://flowdesk.example/terms
+fetch https://flowdesk.example/security
+fetch https://flowdesk.example/product
+fetch https://flowdesk.example/about

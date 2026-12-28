@@ -5,6 +5,8 @@ description: Use when the scheduled weekly routine fires, or when the user asks 
 
 # Weekly re-check
 
+**Headless mode** (`mode: headless` or `clean_output: true`): do not run this skill. Do not create, change or trigger a routine, and do not read or write the saved findings list.
+
 This skill is driven by a routine that is off by default. The routine is turned on only after the user says yes in getting started, and runs at the day and hour saved in prefs, in the user's timezone. Default when the user gives no preference: Monday, 9:00.
 
 ## Steps
