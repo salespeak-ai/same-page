@@ -1,0 +1,522 @@
+{
+  "schema_version": "1.0",
+  "run_metadata": {
+    "run_id": "test-a",
+    "timestamp": "2026-12-01T18:00:00Z",
+    "target_domain": "lab.example",
+    "tool_version": "test-build",
+    "mode": "headless",
+    "status": "completed",
+    "checklist_id": "lab-checklist",
+    "pages_fetched": [
+      {
+        "url": "https://lab.example",
+        "final_url": "https://lab.example",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://lab.example/facilities/north",
+        "final_url": "https://lab.example/facilities/north",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://lab.example/facilities/south",
+        "final_url": "https://lab.example/facilities/south",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://lab.example/quality",
+        "final_url": "https://lab.example/quality",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://lab.example/files/north-certificate.pdf",
+        "final_url": "https://lab.example/files/north-certificate.pdf",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "application/pdf",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      }
+    ],
+    "pages_skipped": [
+      {
+        "url": "https://lab.example/news",
+        "final_url": null,
+        "http_status": null,
+        "reason": "News page does not match the testing_laboratory profile or any requirement.",
+        "retrieved_at": null,
+        "content_type": null,
+        "source_type": "first_party",
+        "coverage": "none",
+        "content_sha256": null
+      }
+    ],
+    "pages_failed": [],
+    "limitations": [
+      "External verification was disabled, so no FDA ASCA or NVLAP registry was checked.",
+      "The two linked registry.example records were not opened.",
+      "The certificate PDF was read as extracted page text; its file signature and size could not be checked.",
+      "Content hashes are not available."
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "finding-001",
+      "category": "omission",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "requirement_ids": [
+        "R1"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://lab.example/facilities/north",
+        "https://lab.example/quality"
+      ],
+      "description": "North Lab's FDA ASCA identifier TL-101 was not compared with the official registry because external verification is disabled.",
+      "confidence": "high",
+      "recommended_verification": "Ask the supplier or the FDA ASCA registry to confirm that record TL-101 belongs to North Lab and is current."
+    },
+    {
+      "finding_id": "finding-002",
+      "category": "omission",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "South Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "requirement_ids": [
+        "R1"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://lab.example/facilities/south",
+        "https://lab.example/quality"
+      ],
+      "description": "South Lab's FDA ASCA identifier was not compared with the official registry because external verification is disabled. The South page text gives TL-101, the same identifier the North page gives for North Lab, while the South link label gives TL-102.",
+      "confidence": "high",
+      "recommended_verification": "Ask the supplier which FDA ASCA record belongs to South Lab (TL-101 or TL-102) and confirm it in the official registry."
+    },
+    {
+      "finding_id": "finding-003",
+      "category": "omission",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "South Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "requirement_ids": [
+        "R2"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://lab.example/facilities/south",
+        "https://lab.example/quality"
+      ],
+      "description": "The pages read do not state that South Lab performs IEC 60601-1 testing or give a turnaround for it.",
+      "confidence": "high",
+      "recommended_verification": "Ask the supplier whether South Lab performs IEC 60601-1 testing and what its standard turnaround is in business days."
+    },
+    {
+      "finding_id": "finding-004",
+      "category": "contradiction",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "requirement_ids": [
+        "R3"
+      ],
+      "claims": [
+        {
+          "quote": "North Lab NVLAP accreditation 200001-0 is valid through 2026-06-30.",
+          "source_url": "https://lab.example/quality",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "Certificate 200001-0. North Lab. Valid from 2026-06-30 through 2027-06-30.",
+          "source_url": "https://lab.example/files/north-certificate.pdf",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": "PDF page 2",
+          "page_number": 2,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/north",
+        "https://lab.example/quality",
+        "https://lab.example/files/north-certificate.pdf"
+      ],
+      "description": "The Quality page says accreditation 200001-0 is valid through 2026-06-30. The linked certificate says certificate 200001-0 is valid from 2026-06-30 through 2027-06-30.",
+      "confidence": "high",
+      "recommended_verification": "Ask the supplier which validity period applies to certificate 200001-0, and confirm the accreditation status in the NVLAP registry."
+    }
+  ],
+  "requirement_results": [
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "external_check_unavailable",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "North Lab is an FDA ASCA accredited testing laboratory, record TL-101.",
+          "source_url": "https://lab.example/facilities/north",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/north",
+        "https://lab.example/quality"
+      ],
+      "finding_ids": [
+        "finding-001"
+      ],
+      "explanation": "The North page publishes record TL-101. The required registry match was not performed because external verification is disabled.",
+      "recommended_verification": "Ask the supplier or the FDA ASCA registry to confirm that record TL-101 belongs to North Lab and is current."
+    },
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "South Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "external_check_unavailable",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "South Lab is an FDA ASCA accredited testing laboratory, record TL-101.",
+          "source_url": "https://lab.example/facilities/south",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/south",
+        "https://lab.example/quality"
+      ],
+      "finding_ids": [
+        "finding-002"
+      ],
+      "explanation": "The South page text publishes record TL-101, which the North page also gives for North Lab. The South link label reads TL-102, but its address ends in TL-101. The required registry match was not performed because external verification is disabled, so which identifier is correct is not established.",
+      "recommended_verification": "Ask the supplier which FDA ASCA record belongs to South Lab (TL-101 or TL-102) and confirm it in the official registry."
+    },
+    {
+      "requirement_id": "R2",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "verified",
+      "reason_code": "supported",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "North Lab performs IEC 60601-1 testing with a standard turnaround of 5 business days.",
+          "source_url": "https://lab.example/facilities/north",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/north",
+        "https://lab.example/quality"
+      ],
+      "finding_ids": [],
+      "explanation": "The supplier states a standard turnaround of 5 business days for IEC 60601-1 testing, which meets the limit. This rests on the supplier's public statement only.",
+      "recommended_verification": null
+    },
+    {
+      "requirement_id": "R2",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "South Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "not_stated",
+      "evidence_basis": "first_party_only",
+      "claims": [],
+      "checked_urls": [
+        "https://lab.example/facilities/south",
+        "https://lab.example/quality"
+      ],
+      "finding_ids": [
+        "finding-003"
+      ],
+      "explanation": "The South page mentions general product testing but neither IEC 60601-1 nor a turnaround. This does not show that South Lab lacks the service.",
+      "recommended_verification": "Ask the supplier whether South Lab performs IEC 60601-1 testing and what its standard turnaround is in business days."
+    },
+    {
+      "requirement_id": "R3",
+      "priority": "preferred",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "ambiguous",
+      "reason_code": "conflicting_evidence",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "North Lab holds NVLAP accreditation 200001-0.",
+          "source_url": "https://lab.example/facilities/north",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "North Lab NVLAP accreditation 200001-0 is valid through 2026-06-30.",
+          "source_url": "https://lab.example/quality",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "Certificate 200001-0. North Lab. Valid from 2026-06-30 through 2027-06-30.",
+          "source_url": "https://lab.example/files/north-certificate.pdf",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": "PDF page 2",
+          "page_number": 2,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/north",
+        "https://lab.example/quality",
+        "https://lab.example/files/north-certificate.pdf"
+      ],
+      "finding_ids": [
+        "finding-004"
+      ],
+      "explanation": "First-party sources give different validity dates for 200001-0. The registry check required for this requirement was not performed because external verification is disabled.",
+      "recommended_verification": "Ask the supplier which validity period applies to certificate 200001-0, and confirm the accreditation status in the NVLAP registry."
+    }
+  ],
+  "external_checks": [],
+  "link_checks": [
+    {
+      "link_id": "link-001",
+      "source_url": "https://lab.example/facilities/north",
+      "anchor_text": "North Lab FDA ASCA record TL-101",
+      "context_text": "View North Lab FDA ASCA record TL-101.",
+      "href": "https://registry.example/records/TL-101",
+      "resolved_url": "https://registry.example/records/TL-101",
+      "final_url": null,
+      "destination_title": null,
+      "destination_identifier": null,
+      "destination_entity": null,
+      "retrieved_at": null,
+      "status": "not_checked",
+      "reason": "The destination is not a first-party domain and external verification is disabled, so it was not opened.",
+      "finding_ids": []
+    },
+    {
+      "link_id": "link-002",
+      "source_url": "https://lab.example/facilities/south",
+      "anchor_text": "South Lab FDA ASCA record TL-102",
+      "context_text": "View South Lab FDA ASCA record TL-102.",
+      "href": "https://registry.example/records/TL-101",
+      "resolved_url": "https://registry.example/records/TL-101",
+      "final_url": null,
+      "destination_title": null,
+      "destination_identifier": null,
+      "destination_entity": null,
+      "retrieved_at": null,
+      "status": "not_checked",
+      "reason": "The destination is not a first-party domain and external verification is disabled, so it was not opened. The link label says TL-102, while the page text and the link address say TL-101.",
+      "finding_ids": []
+    }
+  ],
+  "pdf_extractions": [
+    {
+      "source_url": "https://lab.example/files/north-certificate.pdf",
+      "page_number": 2,
+      "field": "certificate_number",
+      "value": "200001-0",
+      "claim": {
+        "quote": "Certificate 200001-0. North Lab. Valid from 2026-06-30 through 2027-06-30.",
+        "source_url": "https://lab.example/files/north-certificate.pdf",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "North Lab",
+          "scope": "facility",
+          "legal_entity": "Example Testing LLC"
+        },
+        "evidence_source": "first_party",
+        "locator": "PDF page 2",
+        "page_number": 2,
+        "temporal_context": "current"
+      }
+    },
+    {
+      "source_url": "https://lab.example/files/north-certificate.pdf",
+      "page_number": 2,
+      "field": "facility_name",
+      "value": "North Lab",
+      "claim": {
+        "quote": "Certificate 200001-0. North Lab. Valid from 2026-06-30 through 2027-06-30.",
+        "source_url": "https://lab.example/files/north-certificate.pdf",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "North Lab",
+          "scope": "facility",
+          "legal_entity": "Example Testing LLC"
+        },
+        "evidence_source": "first_party",
+        "locator": "PDF page 2",
+        "page_number": 2,
+        "temporal_context": "current"
+      }
+    },
+    {
+      "source_url": "https://lab.example/files/north-certificate.pdf",
+      "page_number": 2,
+      "field": "effective_date",
+      "value": "2026-06-30",
+      "claim": {
+        "quote": "Certificate 200001-0. North Lab. Valid from 2026-06-30 through 2027-06-30.",
+        "source_url": "https://lab.example/files/north-certificate.pdf",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "North Lab",
+          "scope": "facility",
+          "legal_entity": "Example Testing LLC"
+        },
+        "evidence_source": "first_party",
+        "locator": "PDF page 2",
+        "page_number": 2,
+        "temporal_context": "current"
+      }
+    },
+    {
+      "source_url": "https://lab.example/files/north-certificate.pdf",
+      "page_number": 2,
+      "field": "expiry_date",
+      "value": "2027-06-30",
+      "claim": {
+        "quote": "Certificate 200001-0. North Lab. Valid from 2026-06-30 through 2027-06-30.",
+        "source_url": "https://lab.example/files/north-certificate.pdf",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "North Lab",
+          "scope": "facility",
+          "legal_entity": "Example Testing LLC"
+        },
+        "evidence_source": "first_party",
+        "locator": "PDF page 2",
+        "page_number": 2,
+        "temporal_context": "current"
+      }
+    }
+  ],
+  "summary": "Of five requirement and target pairs, one is verified on first-party evidence only, three are missing or unverified, and one is ambiguous. The Quality page and the linked certificate give different validity dates for North Lab accreditation 200001-0. No external registry was checked because external verification was disabled."
+}

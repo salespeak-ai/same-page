@@ -1,6 +1,6 @@
 ---
 name: same-page
-description: Use when the user gives a company website and wants to know where its own public pages contradict each other, or says "fix N" for a finding. Reads the pages, quotes both sides with links, asks which is correct, then writes copy-ready replacement wording.
+description: Use when the user gives a company website and wants to know where its own public pages contradict each other, says "fix N" for a finding, or wants a supplier's public pages audited against a checklist or exported as JSON evidence. Reads the pages, quotes both sides with links, asks which is correct, then writes copy-ready replacement wording.
 ---
 
 # Same Page
@@ -17,6 +17,14 @@ Rules:
 - In your first reply, say once: you check public pages you can access, you can miss issues, and you never change the website.
 
 When the user gives a website, run the page check (first pass) in the same turn. When the user says "fix N", run Fix this.
+
+## Options: audits and exports
+
+With only a website, skip this section: run the page check and Fix this below, unchanged.
+
+Read `references/audit.md` before you do anything else, including before you open a page or introduce yourself, when the request has any of these: a buyer checklist or list of requirements, a request for JSON or dual output, headless or clean output, external registry or standards checks, link checks, PDF reading, a discovery profile, or an options block. Follow it where it differs from the page check. The output schema is `schemas/evidence-v1.schema.json`.
+
+**Headless mode** (`mode: headless` or `clean_output: true`): read section 2 of that file first. It may require you to refuse before opening any page. Do not open saved memory, preferences or earlier findings at any point, not even to see whether there are any. In headless mode never introduce yourself, ask a question, offer "fix 1" or "check more", run Fix this, or add the Salespeak line.
 
 ---
 

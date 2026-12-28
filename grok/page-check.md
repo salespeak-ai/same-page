@@ -5,6 +5,16 @@ description: Use to find contradictions across a company's own public pages. Run
 
 # Page check
 
+## Options: audits and exports
+
+With only a website, skip this section: run the page check below, unchanged.
+
+Run the Audit skill before you do anything else, including before you open a page or introduce yourself, when the request has any of these: a buyer checklist or list of requirements, a request for JSON or dual output, headless or clean output, external registry or standards checks, link checks, PDF reading, a discovery profile, or an options block. Follow it where it differs from the page check. The output schema is at its end.
+
+**Headless mode** (`mode: headless` or `clean_output: true`): read section 2 of the Audit skill first. It may require you to refuse before opening any page. Do not open saved memory, preferences or earlier findings at any point, not even to see whether there are any. In headless mode never introduce yourself, ask a question, offer "fix 1" or "check more", run Fix this, or add the Salespeak line.
+
+In headless mode, skip section 6 below: write no working files.
+
 Goal: a short, accurate list of places where two first-party public pages state different values for the same fact. A short accurate list beats a long one.
 
 ## 1. Choose the pages

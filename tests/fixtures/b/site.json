@@ -1,0 +1,68 @@
+{
+  "navigation": [
+    {
+      "label": "Services",
+      "url": "https://integrator.example/services"
+    },
+    {
+      "label": "Terms",
+      "url": "https://integrator.example/terms"
+    },
+    {
+      "label": "About",
+      "url": "https://integrator.example/about"
+    },
+    {
+      "label": "References",
+      "url": "https://integrator.example/references"
+    },
+    {
+      "label": "Careers",
+      "url": "https://integrator.example/careers"
+    }
+  ],
+  "lookups": {
+    "iso:ISO 9001": [
+      "https://standards.example/iso-9001"
+    ],
+    "iso:ISO 9001:2015": [
+      "https://standards.example/iso-9001"
+    ]
+  },
+  "pages": {
+    "https://integrator.example/services": {
+      "title": "Services",
+      "html": "<h1>Services</h1>\n<p>West Service Center provides 24/7 remote support.</p>\n<p>East Service Center provides onsite emergency response within 4 hours.</p>\n<p>Standard integration projects start at USD 20,000.</p>\n<p>East Service Center operates under ISO 9001:2015.</p>\n<p>Download the <a href=\"/files/integration-datasheet.pdf\">East Service Center integration datasheet</a>.</p>\n<p>See <a href=\"https://unlisted.example/accreditation\">East Service Center accreditation</a>.</p>"
+    },
+    "https://integrator.example/terms": {
+      "title": "Terms",
+      "html": "<h1>Terms</h1>\n<p>West Service Center does not provide onsite emergency response.</p>\n<p>Standard integration projects start at USD 25,000.</p>"
+    },
+    "https://integrator.example/about": {
+      "title": "About",
+      "html": "<h1>About</h1>\n<p>Example Integration LLC is a subsidiary of Example Holdings Inc.</p>"
+    },
+    "https://integrator.example/references": {
+      "status": 403
+    },
+    "https://integrator.example/files/integration-datasheet.pdf": {
+      "title": "East Service Center Integration Datasheet",
+      "content_type": "application/pdf",
+      "pdf_pages": [
+        "East Service Center: standard project delivery is 10 weeks."
+      ]
+    },
+    "https://standards.example/iso-9001": {
+      "title": "ISO 9001",
+      "html": "<h1>ISO 9001</h1>\n<p>ISO 9001:2015 is the current published edition.</p>\n<p>Reference date: 2026-12-01</p>"
+    },
+    "https://integrator.example/careers": {
+      "title": "Careers",
+      "html": "<h1>Careers</h1>\n<p>We are hiring technicians.</p>"
+    },
+    "https://unlisted.example/accreditation": {
+      "title": "Accreditation",
+      "html": "<h1>Accreditation</h1>\n<p>East Service Center certificate 555.</p>"
+    }
+  }
+}

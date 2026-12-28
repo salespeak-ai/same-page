@@ -1,0 +1,471 @@
+{
+  "schema_version": "1.0",
+  "run_metadata": {
+    "run_id": "test-c",
+    "timestamp": "2026-12-01T18:00:00Z",
+    "target_domain": "environment.example",
+    "tool_version": "test-build",
+    "mode": "headless",
+    "status": "partial",
+    "checklist_id": "environment-checklist",
+    "pages_fetched": [
+      {
+        "url": "https://environment.example/",
+        "final_url": "https://environment.example/",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://environment.example/services",
+        "final_url": "https://environment.example/services",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://environment.example/locations",
+        "final_url": "https://environment.example/locations",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://environment.example/projects/2012-assessment",
+        "final_url": "https://environment.example/projects/2012-assessment",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://environment.example/files/phase-one.pdf",
+        "final_url": "https://environment.example/files/phase-one.pdf",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "application/pdf",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://environment.example/files/scanned-report.pdf",
+        "final_url": "https://environment.example/files/scanned-report.pdf",
+        "http_status": 200,
+        "reason": "No extractable text; OCR disabled",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "application/pdf",
+        "source_type": "first_party",
+        "coverage": "partial",
+        "content_sha256": null
+      }
+    ],
+    "pages_skipped": [
+      {
+        "url": "https://environment.example/files/large-report.pdf",
+        "final_url": null,
+        "http_status": null,
+        "reason": "14680064 bytes, over the 10 MiB per-file limit; the file was not downloaded",
+        "retrieved_at": null,
+        "content_type": null,
+        "source_type": "first_party",
+        "coverage": "none",
+        "content_sha256": null
+      }
+    ],
+    "pages_failed": [],
+    "limitations": [
+      "External verification was turned off: no registry or standards catalog was read, so the R1 requirement for external verification could not be met and current editions were not checked.",
+      "scanned-report.pdf has no extractable text; OCR disabled.",
+      "large-report.pdf was not read because it is over the 10 MiB per-file limit.",
+      "Content hashes are not available.",
+      "PDF files were identified by their reported content type and extracted text; the leading file bytes could not be inspected."
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "finding-001",
+      "category": "omission",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "requirement_ids": [
+        "R1"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf",
+        "https://environment.example/files/scanned-report.pdf"
+      ],
+      "description": "The required external verification for South Office was not completed because external checks were turned off. First-party sources state ASTM E1527-21.",
+      "confidence": "high",
+      "recommended_verification": "Can you provide independent evidence that South Office currently performs Phase I environmental site assessments under ASTM E1527-21?"
+    },
+    {
+      "finding_id": "finding-002",
+      "category": "omission",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "requirement_ids": [
+        "R2"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf",
+        "https://environment.example/files/scanned-report.pdf"
+      ],
+      "description": "The pages and documents read do not state whether South Office provides CEQA consulting.",
+      "confidence": "high",
+      "recommended_verification": "Does South Office currently provide CEQA consulting?"
+    },
+    {
+      "finding_id": "finding-003",
+      "category": "omission",
+      "severity": "low",
+      "entity_or_facility": {
+        "name": "Example Environmental Inc",
+        "scope": "legal_entity",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "requirement_ids": [
+        "R3"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://environment.example/",
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf",
+        "https://environment.example/files/scanned-report.pdf"
+      ],
+      "description": "The pages and documents read do not state fixed-fee pricing or turnaround.",
+      "confidence": "high",
+      "recommended_verification": "Does Example Environmental Inc offer fixed-fee pricing, and what turnaround does it commit to?"
+    },
+    {
+      "finding_id": "finding-004",
+      "category": "link_mismatch",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "requirement_ids": [],
+      "claims": [
+        {
+          "quote": "South Office ASTM E1527-21 services",
+          "source_url": "https://environment.example/locations",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "North Office currently performs Phase I environmental site assessments under ASTM E1527-05.",
+          "source_url": "https://environment.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/locations",
+        "https://environment.example/services"
+      ],
+      "description": "A link labeled for South Office ASTM E1527-21 services points to the #north section, which is about North Office and cites ASTM E1527-05. The wrong part is the link destination (#north).",
+      "confidence": "high",
+      "recommended_verification": "Which section or document should this South Office link open?"
+    }
+  ],
+  "requirement_results": [
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "North Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "contradicted",
+      "reason_code": "explicit_conflict",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "North Office currently performs Phase I environmental site assessments under ASTM E1527-05.",
+          "source_url": "https://environment.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf",
+        "https://environment.example/files/scanned-report.pdf"
+      ],
+      "finding_ids": [],
+      "explanation": "The supplier states that North Office currently performs these assessments under ASTM E1527-05, not E1527-21. No external check was made, and this run does not establish which edition is current.",
+      "recommended_verification": "Does North Office currently perform Phase I assessments under ASTM E1527-21, and should the services page be updated?"
+    },
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "external_check_unavailable",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "South Office currently performs Phase I environmental site assessments under ASTM E1527-21.",
+          "source_url": "https://environment.example/locations",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "South Office Phase I datasheet: ASTM E1527-21.",
+          "source_url": "https://environment.example/files/phase-one.pdf",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": "PDF page 1",
+          "page_number": 1,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf",
+        "https://environment.example/files/scanned-report.pdf"
+      ],
+      "finding_ids": [
+        "finding-001"
+      ],
+      "explanation": "The locations page and a datasheet state ASTM E1527-21 for South Office, but the required external verification was not completed because external checks were turned off. A 2012 project citing E1527-05 is historical and does not conflict.",
+      "recommended_verification": "Can you provide independent evidence that South Office currently performs Phase I environmental site assessments under ASTM E1527-21?"
+    },
+    {
+      "requirement_id": "R2",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "North Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "contradicted",
+      "reason_code": "explicit_conflict",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "North Office does not provide California Environmental Quality Act (CEQA) consulting.",
+          "source_url": "https://environment.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf",
+        "https://environment.example/files/scanned-report.pdf"
+      ],
+      "finding_ids": [],
+      "explanation": "The services page states that North Office does not provide CEQA consulting.",
+      "recommended_verification": "Has North Office's CEQA offering changed since this statement was published?"
+    },
+    {
+      "requirement_id": "R2",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "not_stated",
+      "evidence_basis": "first_party_only",
+      "claims": [],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf",
+        "https://environment.example/files/scanned-report.pdf"
+      ],
+      "finding_ids": [
+        "finding-002"
+      ],
+      "explanation": "The readable sources do not say. This does not show that South Office lacks the service. One PDF had no extractable text and another was over the size limit.",
+      "recommended_verification": "Does South Office currently provide CEQA consulting?"
+    },
+    {
+      "requirement_id": "R3",
+      "priority": "preferred",
+      "entity_or_facility": {
+        "name": "Example Environmental Inc",
+        "scope": "legal_entity",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "not_stated",
+      "evidence_basis": "first_party_only",
+      "claims": [],
+      "checked_urls": [
+        "https://environment.example/",
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf",
+        "https://environment.example/files/scanned-report.pdf"
+      ],
+      "finding_ids": [
+        "finding-003"
+      ],
+      "explanation": "No page or readable document states fixed-fee pricing or turnaround. This does not show that the company does not offer them.",
+      "recommended_verification": "Does Example Environmental Inc offer fixed-fee pricing, and what turnaround does it commit to?"
+    }
+  ],
+  "external_checks": [],
+  "link_checks": [
+    {
+      "link_id": "link-001",
+      "source_url": "https://environment.example/locations",
+      "anchor_text": "South Office ASTM E1527-21 services",
+      "context_text": "South Office currently performs Phase I environmental site assessments under ASTM E1527-21.",
+      "href": "/services#north",
+      "resolved_url": "https://environment.example/services#north",
+      "final_url": "https://environment.example/services#north",
+      "destination_title": "Services",
+      "destination_identifier": "North Office",
+      "destination_entity": "North Office",
+      "retrieved_at": "2026-12-01T18:00:00Z",
+      "status": "mismatch",
+      "reason": "The label and the surrounding sentence are about South Office, but the #north section is about North Office and cites ASTM E1527-05.",
+      "finding_ids": [
+        "finding-004"
+      ]
+    }
+  ],
+  "pdf_extractions": [
+    {
+      "source_url": "https://environment.example/files/phase-one.pdf",
+      "page_number": 1,
+      "field": "facility_name",
+      "value": "South Office",
+      "claim": {
+        "quote": "South Office Phase I datasheet: ASTM E1527-21.",
+        "source_url": "https://environment.example/files/phase-one.pdf",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "South Office",
+          "scope": "facility",
+          "legal_entity": "Example Environmental Inc"
+        },
+        "evidence_source": "first_party",
+        "locator": "PDF page 1",
+        "page_number": 1,
+        "temporal_context": "current"
+      }
+    },
+    {
+      "source_url": "https://environment.example/files/phase-one.pdf",
+      "page_number": 1,
+      "field": "standard_edition",
+      "value": "ASTM E1527-21",
+      "claim": {
+        "quote": "South Office Phase I datasheet: ASTM E1527-21.",
+        "source_url": "https://environment.example/files/phase-one.pdf",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "South Office",
+          "scope": "facility",
+          "legal_entity": "Example Environmental Inc"
+        },
+        "evidence_source": "first_party",
+        "locator": "PDF page 1",
+        "page_number": 1,
+        "temporal_context": "current"
+      }
+    }
+  ],
+  "summary": "North Office's published statements conflict with R1 (it cites ASTM E1527-05) and R2 (it says it does not provide CEQA consulting). South Office states ASTM E1527-21, but the required external verification was not done, and its CEQA consulting is not stated. Fixed-fee pricing and turnaround are not stated in the sources read, and one South Office link opens the North Office section."
+}

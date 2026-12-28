@@ -1,0 +1,697 @@
+{
+  "schema_version": "1.0",
+  "run_metadata": {
+    "run_id": "test-c",
+    "timestamp": "2026-12-01T18:00:00Z",
+    "target_domain": "environment.example",
+    "tool_version": "test-build",
+    "mode": "headless",
+    "status": "partial",
+    "checklist_id": "environment-checklist",
+    "pages_fetched": [
+      {
+        "url": "https://environment.example/services",
+        "final_url": "https://environment.example/services",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://environment.example/locations",
+        "final_url": "https://environment.example/locations",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://environment.example/projects/2012-assessment",
+        "final_url": "https://environment.example/projects/2012-assessment",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://environment.example/files/phase-one.pdf",
+        "final_url": "https://environment.example/files/phase-one.pdf",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "application/pdf",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://standards.example/astm-e1527",
+        "final_url": "https://standards.example/astm-e1527",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "external_registry",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://environment.example/files/scanned-report.pdf",
+        "final_url": "https://environment.example/files/scanned-report.pdf",
+        "http_status": 200,
+        "reason": "No extractable text; OCR disabled",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "application/pdf",
+        "source_type": "first_party",
+        "coverage": "partial",
+        "content_sha256": null
+      }
+    ],
+    "pages_skipped": [
+      {
+        "url": "https://environment.example/files/large-report.pdf",
+        "final_url": null,
+        "http_status": null,
+        "reason": "PDF exceeds 10 MiB limit",
+        "retrieved_at": null,
+        "content_type": null,
+        "source_type": "first_party",
+        "coverage": "none",
+        "content_sha256": null
+      }
+    ],
+    "pages_failed": [],
+    "limitations": [
+      "One PDF had no extractable text.",
+      "One PDF exceeded the size limit."
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "finding-001",
+      "category": "stale_standard",
+      "severity": "high",
+      "entity_or_facility": {
+        "name": "North Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "requirement_ids": [
+        "R1"
+      ],
+      "claims": [
+        {
+          "quote": "North Office currently performs Phase I environmental site assessments under ASTM E1527-05.",
+          "source_url": "https://environment.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "ASTM E1527-21 is the current edition and supersedes ASTM E1527-13 and ASTM E1527-05.",
+          "source_url": "https://standards.example/astm-e1527",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": null,
+            "scope": "unknown",
+            "legal_entity": null
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://standards.example/astm-e1527"
+      ],
+      "description": "North Office describes its current service using ASTM E1527-05; the reference lists ASTM E1527-21 as current.",
+      "confidence": "high",
+      "recommended_verification": "Confirm which edition North Office uses for new assessments."
+    },
+    {
+      "finding_id": "finding-002",
+      "category": "stale_standard",
+      "severity": "info",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "requirement_ids": [],
+      "claims": [
+        {
+          "quote": "In 2012, South Office completed this Phase I assessment under ASTM E1527-05.",
+          "source_url": "https://environment.example/projects/2012-assessment",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "historical"
+        },
+        {
+          "quote": "ASTM E1527-21 is the current edition and supersedes ASTM E1527-13 and ASTM E1527-05.",
+          "source_url": "https://standards.example/astm-e1527",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": null,
+            "scope": "unknown",
+            "legal_entity": null
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/projects/2012-assessment",
+        "https://standards.example/astm-e1527"
+      ],
+      "description": "A historical 2012 case study cites ASTM E1527-05. This is not evidence about current South Office practice.",
+      "confidence": "high",
+      "recommended_verification": "No action required unless the case study is presented as a description of current services."
+    },
+    {
+      "finding_id": "finding-003",
+      "category": "omission",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "requirement_ids": [
+        "R2"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf"
+      ],
+      "description": "CEQA consulting is not stated for South Office on the checked sources.",
+      "confidence": "high",
+      "recommended_verification": "Ask whether South Office provides CEQA consulting."
+    },
+    {
+      "finding_id": "finding-004",
+      "category": "omission",
+      "severity": "low",
+      "entity_or_facility": {
+        "name": "Example Environmental Inc",
+        "scope": "legal_entity",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "requirement_ids": [
+        "R3"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf"
+      ],
+      "description": "Fixed-fee pricing and turnaround are not stated on the checked sources.",
+      "confidence": "high",
+      "recommended_verification": "Request a fixed-fee proposal and delivery schedule."
+    },
+    {
+      "finding_id": "finding-005",
+      "category": "link_mismatch",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "requirement_ids": [],
+      "claims": [
+        {
+          "quote": "South Office ASTM E1527-21 services",
+          "source_url": "https://environment.example/locations",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "North Office currently performs Phase I environmental site assessments under ASTM E1527-05.",
+          "source_url": "https://environment.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": "North Office section, #north",
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/locations",
+        "https://environment.example/services"
+      ],
+      "description": "The South Office link labeled as current ASTM E1527-21 services resolves to the North Office section.",
+      "confidence": "high",
+      "recommended_verification": "Point the link to the South Office service description."
+    }
+  ],
+  "requirement_results": [
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "North Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "contradicted",
+      "reason_code": "explicit_conflict",
+      "evidence_basis": "external_registry",
+      "claims": [
+        {
+          "quote": "North Office currently performs Phase I environmental site assessments under ASTM E1527-05.",
+          "source_url": "https://environment.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "ASTM E1527-21 is the current edition and supersedes ASTM E1527-13 and ASTM E1527-05.",
+          "source_url": "https://standards.example/astm-e1527",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": null,
+            "scope": "unknown",
+            "legal_entity": null
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://standards.example/astm-e1527"
+      ],
+      "finding_ids": [
+        "finding-001"
+      ],
+      "explanation": "North Office explicitly states that its current service uses ASTM E1527-05.",
+      "recommended_verification": "Confirm which edition North Office uses for new assessments."
+    },
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "verified",
+      "reason_code": "supported",
+      "evidence_basis": "external_registry",
+      "claims": [
+        {
+          "quote": "South Office currently performs Phase I environmental site assessments under ASTM E1527-21.",
+          "source_url": "https://environment.example/locations",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "South Office Phase I datasheet: ASTM E1527-21.",
+          "source_url": "https://environment.example/files/phase-one.pdf",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": "PDF page 1",
+          "page_number": 1,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "ASTM E1527-21 is the current edition and supersedes ASTM E1527-13 and ASTM E1527-05.",
+          "source_url": "https://standards.example/astm-e1527",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": null,
+            "scope": "unknown",
+            "legal_entity": null
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf",
+        "https://standards.example/astm-e1527"
+      ],
+      "finding_ids": [],
+      "explanation": "Current South Office sources cite ASTM E1527-21; the historical case study does not contradict them.",
+      "recommended_verification": null
+    },
+    {
+      "requirement_id": "R2",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "North Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "contradicted",
+      "reason_code": "explicit_conflict",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "North Office does not provide California Environmental Quality Act (CEQA) consulting.",
+          "source_url": "https://environment.example/services",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Office",
+            "scope": "facility",
+            "legal_entity": "Example Environmental Inc"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations"
+      ],
+      "finding_ids": [],
+      "explanation": "North Office explicitly excludes CEQA consulting.",
+      "recommended_verification": "Ask whether the supplier can provide this service through another office."
+    },
+    {
+      "requirement_id": "R2",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "not_stated",
+      "evidence_basis": "first_party_only",
+      "claims": [],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf"
+      ],
+      "finding_ids": [
+        "finding-003"
+      ],
+      "explanation": "Not stated on checked public pages or documents.",
+      "recommended_verification": "Ask whether South Office provides CEQA consulting."
+    },
+    {
+      "requirement_id": "R3",
+      "priority": "preferred",
+      "entity_or_facility": {
+        "name": "Example Environmental Inc",
+        "scope": "legal_entity",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "not_stated",
+      "evidence_basis": "first_party_only",
+      "claims": [],
+      "checked_urls": [
+        "https://environment.example/services",
+        "https://environment.example/locations",
+        "https://environment.example/projects/2012-assessment",
+        "https://environment.example/files/phase-one.pdf"
+      ],
+      "finding_ids": [
+        "finding-004"
+      ],
+      "explanation": "Not stated on checked public pages or documents.",
+      "recommended_verification": "Request a fixed-fee proposal and delivery schedule."
+    }
+  ],
+  "external_checks": [
+    {
+      "check_id": "check-001",
+      "kind": "standard_edition",
+      "source_id": "astm",
+      "entity_or_facility": {
+        "name": "North Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "evidence_basis": "external_registry",
+      "status": "superseded",
+      "first_party_claim": {
+        "quote": "North Office currently performs Phase I environmental site assessments under ASTM E1527-05.",
+        "source_url": "https://environment.example/services",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "North Office",
+          "scope": "facility",
+          "legal_entity": "Example Environmental Inc"
+        },
+        "evidence_source": "first_party",
+        "locator": null,
+        "page_number": null,
+        "temporal_context": "current"
+      },
+      "external_claims": [
+        {
+          "quote": "ASTM E1527-21 is the current edition and supersedes ASTM E1527-13 and ASTM E1527-05.",
+          "source_url": "https://standards.example/astm-e1527",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": null,
+            "scope": "unknown",
+            "legal_entity": null
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "record_identifier": "ASTM E1527",
+      "current_edition": "ASTM E1527-21",
+      "reference_as_of": "2026-12-01",
+      "explanation": "Current North Office service cites a superseded edition."
+    },
+    {
+      "check_id": "check-002",
+      "kind": "standard_edition",
+      "source_id": "astm",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "evidence_basis": "external_registry",
+      "status": "superseded",
+      "first_party_claim": {
+        "quote": "In 2012, South Office completed this Phase I assessment under ASTM E1527-05.",
+        "source_url": "https://environment.example/projects/2012-assessment",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "South Office",
+          "scope": "facility",
+          "legal_entity": "Example Environmental Inc"
+        },
+        "evidence_source": "first_party",
+        "locator": null,
+        "page_number": null,
+        "temporal_context": "historical"
+      },
+      "external_claims": [
+        {
+          "quote": "ASTM E1527-21 is the current edition and supersedes ASTM E1527-13 and ASTM E1527-05.",
+          "source_url": "https://standards.example/astm-e1527",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": null,
+            "scope": "unknown",
+            "legal_entity": null
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "record_identifier": "ASTM E1527",
+      "current_edition": "ASTM E1527-21",
+      "reference_as_of": "2026-12-01",
+      "explanation": "Historical case study cites the edition used in 2012; it does not describe current practice."
+    },
+    {
+      "check_id": "check-003",
+      "kind": "standard_edition",
+      "source_id": "astm",
+      "entity_or_facility": {
+        "name": "South Office",
+        "scope": "facility",
+        "legal_entity": "Example Environmental Inc"
+      },
+      "evidence_basis": "external_registry",
+      "status": "current",
+      "first_party_claim": {
+        "quote": "South Office currently performs Phase I environmental site assessments under ASTM E1527-21.",
+        "source_url": "https://environment.example/locations",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "South Office",
+          "scope": "facility",
+          "legal_entity": "Example Environmental Inc"
+        },
+        "evidence_source": "first_party",
+        "locator": null,
+        "page_number": null,
+        "temporal_context": "current"
+      },
+      "external_claims": [
+        {
+          "quote": "ASTM E1527-21 is the current edition and supersedes ASTM E1527-13 and ASTM E1527-05.",
+          "source_url": "https://standards.example/astm-e1527",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": null,
+            "scope": "unknown",
+            "legal_entity": null
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "record_identifier": "ASTM E1527",
+      "current_edition": "ASTM E1527-21",
+      "reference_as_of": "2026-12-01",
+      "explanation": "South Office cites the current edition."
+    }
+  ],
+  "link_checks": [
+    {
+      "link_id": "link-001",
+      "source_url": "https://environment.example/locations",
+      "anchor_text": "South Office ASTM E1527-21 services",
+      "context_text": "South Office currently performs Phase I environmental site assessments under ASTM E1527-21.",
+      "href": "/services#north",
+      "resolved_url": "https://environment.example/services#north",
+      "final_url": "https://environment.example/services#north",
+      "destination_title": "Services",
+      "destination_identifier": "north",
+      "destination_entity": "North Office",
+      "retrieved_at": "2026-12-01T18:00:00Z",
+      "status": "mismatch",
+      "reason": "The fragment points to North Office services.",
+      "finding_ids": [
+        "finding-005"
+      ]
+    }
+  ],
+  "pdf_extractions": [
+    {
+      "source_url": "https://environment.example/files/phase-one.pdf",
+      "page_number": 1,
+      "field": "facility_name",
+      "value": "South Office",
+      "claim": {
+        "quote": "South Office Phase I datasheet: ASTM E1527-21.",
+        "source_url": "https://environment.example/files/phase-one.pdf",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "South Office",
+          "scope": "facility",
+          "legal_entity": "Example Environmental Inc"
+        },
+        "evidence_source": "first_party",
+        "locator": "PDF page 1",
+        "page_number": 1,
+        "temporal_context": "current"
+      }
+    },
+    {
+      "source_url": "https://environment.example/files/phase-one.pdf",
+      "page_number": 1,
+      "field": "standard_edition",
+      "value": "ASTM E1527-21",
+      "claim": {
+        "quote": "South Office Phase I datasheet: ASTM E1527-21.",
+        "source_url": "https://environment.example/files/phase-one.pdf",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "South Office",
+          "scope": "facility",
+          "legal_entity": "Example Environmental Inc"
+        },
+        "evidence_source": "first_party",
+        "locator": "PDF page 1",
+        "page_number": 1,
+        "temporal_context": "current"
+      }
+    }
+  ],
+  "summary": "Checked three HTML pages, two PDFs, and one standards reference. North Office cites a superseded standard for current work. Pricing, turnaround, and South Office CEQA capability remain unverified."
+}

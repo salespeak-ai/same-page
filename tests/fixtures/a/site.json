@@ -1,0 +1,77 @@
+{
+  "navigation": [
+    {
+      "label": "Facilities: North",
+      "url": "https://lab.example/facilities/north"
+    },
+    {
+      "label": "Facilities: South",
+      "url": "https://lab.example/facilities/south"
+    },
+    {
+      "label": "Quality",
+      "url": "https://lab.example/quality"
+    },
+    {
+      "label": "News",
+      "url": "https://lab.example/news"
+    }
+  ],
+  "lookups": {
+    "fda-asca:South Lab": [
+      "https://registry.example/records/TL-102"
+    ],
+    "fda-asca:North Lab": [
+      "https://registry.example/records/TL-101"
+    ],
+    "fda-asca:TL-101": [
+      "https://registry.example/records/TL-101"
+    ],
+    "fda-asca:TL-102": [
+      "https://registry.example/records/TL-102"
+    ],
+    "nvlap:200001-0": [
+      "https://nvlap.example/records/200001-0"
+    ],
+    "nvlap:North Lab": [
+      "https://nvlap.example/records/200001-0"
+    ]
+  },
+  "pages": {
+    "https://lab.example/facilities/north": {
+      "title": "North Lab",
+      "html": "<h1>North Lab</h1>\n<p>North Lab is an FDA ASCA accredited testing laboratory, record TL-101.</p>\n<p>North Lab performs IEC 60601-1 testing with a standard turnaround of 5 business days.</p>\n<p>North Lab holds NVLAP accreditation 200001-0.</p>\n<p>View <a href=\"https://registry.example/records/TL-101\">North Lab FDA ASCA record TL-101</a>.</p>"
+    },
+    "https://lab.example/facilities/south": {
+      "title": "South Lab",
+      "html": "<h1>South Lab</h1>\n<p>South Lab is an FDA ASCA accredited testing laboratory, record TL-101.</p>\n<p>South Lab offers general product testing.</p>\n<p>View <a href=\"https://registry.example/records/TL-101\">South Lab FDA ASCA record TL-102</a>.</p>"
+    },
+    "https://lab.example/quality": {
+      "title": "Quality",
+      "html": "<h1>Quality</h1>\n<p>North Lab NVLAP accreditation 200001-0 is valid through 2026-06-30.</p>\n<a href=\"/files/north-certificate.pdf\">Download (PDF)</a>"
+    },
+    "https://lab.example/files/north-certificate.pdf": {
+      "title": "North Lab certificate",
+      "content_type": "application/pdf",
+      "pdf_pages": [
+        "Example Testing LLC",
+        "Certificate 200001-0. North Lab. Valid from 2026-06-30 through 2027-06-30."
+      ]
+    },
+    "https://lab.example/news": {
+      "title": "News",
+      "html": "<h1>News</h1>\n<p>We exhibited at a trade show.</p>"
+    },
+    "https://registry.example/records/TL-101": {
+      "title": "ASCA record TL-101",
+      "html": "<h1>ASCA record TL-101</h1>\n<p>TL-101: North Lab, Example Testing LLC. Status: active.</p>"
+    },
+    "https://registry.example/records/TL-102": {
+      "title": "ASCA record TL-102",
+      "html": "<h1>ASCA record TL-102</h1>\n<p>TL-102: South Lab, Example Testing LLC. Status: active.</p>"
+    },
+    "https://nvlap.example/records/200001-0": {
+      "status": 503
+    }
+  }
+}

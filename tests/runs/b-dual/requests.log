@@ -1,0 +1,16 @@
+memory
+discover
+fetch https://integrator.example/services
+fetch https://integrator.example/terms
+fetch https://integrator.example/about
+fetch https://integrator.example/references
+fetch https://integrator.example/files/integration-datasheet.pdf
+fetch https://integrator.example/sitemap.xml
+fetch https://integrator.example/llms.txt
+lookup iso ISO 9001
+fetch https://standards.example/iso-9001
+fetch https://integrator.example/services
+fetch https://integrator.example/terms
+fetch https://integrator.example/about
+fetch https://integrator.example/files/integration-datasheet.pdf
+fetch https://standards.example/iso-9001

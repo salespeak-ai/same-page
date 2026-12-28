@@ -5,6 +5,8 @@ description: Use when the user asks to fix a finding ("fix finding 2", "fix the 
 
 # Fix this
 
+**Headless mode** (`mode: headless` or `clean_output: true`): do not run this skill and do not offer it. No correction questions, no saved finding status, no Salespeak line.
+
 Works in plain text. Never depends on buttons or cards.
 
 ## 1. Show the finding again

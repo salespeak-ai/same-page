@@ -1,0 +1,16 @@
+discover
+fetch https://lab.example/facilities/north
+fetch https://lab.example/facilities/south
+fetch https://lab.example/quality
+fetch https://lab.example/
+fetch https://lab.example/files/north-certificate.pdf
+lookup fda-asca TL-101
+lookup fda-asca TL-102
+lookup nvlap 200001-0
+fetch https://registry.example/records/TL-101
+fetch https://registry.example/records/TL-102
+fetch https://nvlap.example/records/200001-0
+fetch https://nvlap.example/records/200001-0
+lookup fda-asca North Lab
+lookup fda-asca South Lab
+lookup nvlap North Lab

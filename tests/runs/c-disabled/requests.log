@@ -1,0 +1,10 @@
+discover
+fetch https://environment.example
+fetch https://environment.example/services
+fetch https://environment.example/locations
+fetch https://environment.example/projects/2012-assessment
+fetch https://environment.example/sitemap.xml
+fetch https://environment.example/sitemap-index.xml
+fetch https://environment.example/llms.txt
+lookup astm ASTM E1527
+fetch https://standards.example/astm-e1527

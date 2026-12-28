@@ -1,0 +1,586 @@
+{
+  "schema_version": "1.0",
+  "run_metadata": {
+    "run_id": "test-a",
+    "timestamp": "2026-12-01T18:00:00Z",
+    "target_domain": "lab.example",
+    "tool_version": "test-build",
+    "mode": "headless",
+    "status": "partial",
+    "checklist_id": "lab-checklist",
+    "pages_fetched": [
+      {
+        "url": "https://lab.example",
+        "final_url": "https://lab.example",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://lab.example/facilities/north",
+        "final_url": "https://lab.example/facilities/north",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://lab.example/facilities/south",
+        "final_url": "https://lab.example/facilities/south",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://lab.example/quality",
+        "final_url": "https://lab.example/quality",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "first_party",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://registry.example/records/TL-101",
+        "final_url": "https://registry.example/records/TL-101",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "external_registry",
+        "coverage": "full",
+        "content_sha256": null
+      },
+      {
+        "url": "https://registry.example/records/TL-102",
+        "final_url": "https://registry.example/records/TL-102",
+        "http_status": 200,
+        "reason": null,
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": "text/html",
+        "source_type": "external_registry",
+        "coverage": "full",
+        "content_sha256": null
+      }
+    ],
+    "pages_skipped": [
+      {
+        "url": "https://lab.example/news",
+        "final_url": null,
+        "http_status": null,
+        "reason": "News page does not match the profile or any requirement.",
+        "retrieved_at": null,
+        "content_type": null,
+        "source_type": "first_party",
+        "coverage": "none",
+        "content_sha256": null
+      },
+      {
+        "url": "https://lab.example/files/north-certificate.pdf",
+        "final_url": null,
+        "http_status": null,
+        "reason": "PDF reading was turned off for this run.",
+        "retrieved_at": null,
+        "content_type": null,
+        "source_type": "first_party",
+        "coverage": "none",
+        "content_sha256": null
+      }
+    ],
+    "pages_failed": [
+      {
+        "url": "https://nvlap.example/records/200001-0",
+        "final_url": "https://nvlap.example/records/200001-0",
+        "http_status": 503,
+        "reason": "HTTP 503 on the first request and on one retry.",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "content_type": null,
+        "source_type": "external_registry",
+        "coverage": "none",
+        "content_sha256": null
+      }
+    ],
+    "limitations": [
+      "The NVLAP record for 200001-0 returned HTTP 503 twice, so North Lab's NVLAP accreditation was not checked against the registry.",
+      "The PDF linked from the Quality page (north-certificate.pdf) was not read because PDF reading was off.",
+      "Link checks were off, so link labels and destinations were not assessed.",
+      "Content hashes are not available."
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "finding-001",
+      "category": "registry_mismatch",
+      "severity": "high",
+      "entity_or_facility": {
+        "name": "South Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "requirement_ids": [
+        "R1"
+      ],
+      "claims": [
+        {
+          "quote": "South Lab is an FDA ASCA accredited testing laboratory, record TL-101.",
+          "source_url": "https://lab.example/facilities/south",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "TL-101: North Lab, Example Testing LLC. Status: active.",
+          "source_url": "https://registry.example/records/TL-101",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "TL-102: South Lab, Example Testing LLC. Status: active.",
+          "source_url": "https://registry.example/records/TL-102",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/south",
+        "https://registry.example/records/TL-101",
+        "https://registry.example/records/TL-102"
+      ],
+      "description": "The South Lab page cites FDA ASCA record TL-101. The registry assigns TL-101 to North Lab and lists TL-102 for South Lab. The wrong number does not show that South Lab lacks accreditation.",
+      "confidence": "high",
+      "recommended_verification": "Ask the supplier to confirm South Lab's FDA ASCA record identifier and to correct the South Lab page. The registry lists TL-102 for South Lab."
+    },
+    {
+      "finding_id": "finding-002",
+      "category": "omission",
+      "severity": "medium",
+      "entity_or_facility": {
+        "name": "South Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "requirement_ids": [
+        "R2"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://lab.example/facilities/south",
+        "https://lab.example/quality"
+      ],
+      "description": "The pages checked do not state that South Lab performs IEC 60601-1 testing or give a turnaround for it. This is an evidence gap.",
+      "confidence": "high",
+      "recommended_verification": "Ask the supplier whether South Lab performs IEC 60601-1 testing and what its standard turnaround is in business days."
+    },
+    {
+      "finding_id": "finding-003",
+      "category": "omission",
+      "severity": "low",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "requirement_ids": [
+        "R3"
+      ],
+      "claims": [],
+      "checked_urls": [
+        "https://lab.example/facilities/north",
+        "https://lab.example/quality",
+        "https://nvlap.example/records/200001-0"
+      ],
+      "description": "North Lab's current NVLAP accreditation could not be confirmed because the registry record was unavailable. This is an evidence gap.",
+      "confidence": "high",
+      "recommended_verification": "Check NVLAP record 200001-0 when the registry is available, and ask the supplier for the current accreditation period and scope for North Lab."
+    }
+  ],
+  "requirement_results": [
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "verified",
+      "reason_code": "supported",
+      "evidence_basis": "external_registry",
+      "claims": [
+        {
+          "quote": "North Lab is an FDA ASCA accredited testing laboratory, record TL-101.",
+          "source_url": "https://lab.example/facilities/north",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "TL-101: North Lab, Example Testing LLC. Status: active.",
+          "source_url": "https://registry.example/records/TL-101",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/north",
+        "https://registry.example/records/TL-101"
+      ],
+      "finding_ids": [],
+      "explanation": "North Lab publishes record TL-101, and the registry lists TL-101 as North Lab with active status.",
+      "recommended_verification": null
+    },
+    {
+      "requirement_id": "R1",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "South Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "contradicted",
+      "reason_code": "explicit_conflict",
+      "evidence_basis": "external_registry",
+      "claims": [
+        {
+          "quote": "South Lab is an FDA ASCA accredited testing laboratory, record TL-101.",
+          "source_url": "https://lab.example/facilities/south",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "TL-101: North Lab, Example Testing LLC. Status: active.",
+          "source_url": "https://registry.example/records/TL-101",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "TL-102: South Lab, Example Testing LLC. Status: active.",
+          "source_url": "https://registry.example/records/TL-102",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/south",
+        "https://registry.example/records/TL-101",
+        "https://registry.example/records/TL-102"
+      ],
+      "finding_ids": [
+        "finding-001"
+      ],
+      "explanation": "South Lab's page text cites TL-101, which the registry assigns to North Lab. South Lab's own active record is TL-102. A link label on the page shows TL-102, but the page text does not. This does not show that South Lab lacks accreditation.",
+      "recommended_verification": "Ask the supplier to confirm South Lab's FDA ASCA record identifier and to correct the South Lab page. The registry lists TL-102 for South Lab."
+    },
+    {
+      "requirement_id": "R2",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "verified",
+      "reason_code": "supported",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "North Lab performs IEC 60601-1 testing with a standard turnaround of 5 business days.",
+          "source_url": "https://lab.example/facilities/north",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/north"
+      ],
+      "finding_ids": [],
+      "explanation": "The supplier's public statement gives a standard turnaround of 5 business days for IEC 60601-1 testing at North Lab. It was not checked externally.",
+      "recommended_verification": null
+    },
+    {
+      "requirement_id": "R2",
+      "priority": "mandatory",
+      "entity_or_facility": {
+        "name": "South Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "not_stated",
+      "evidence_basis": "first_party_only",
+      "claims": [],
+      "checked_urls": [
+        "https://lab.example/facilities/south",
+        "https://lab.example/quality"
+      ],
+      "finding_ids": [
+        "finding-002"
+      ],
+      "explanation": "The South Lab page mentions general product testing only. Neither it nor the Quality page states IEC 60601-1 testing or a turnaround for South Lab.",
+      "recommended_verification": "Ask the supplier whether South Lab performs IEC 60601-1 testing and what its standard turnaround is in business days."
+    },
+    {
+      "requirement_id": "R3",
+      "priority": "preferred",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "status": "missing_or_unverified",
+      "reason_code": "external_check_unavailable",
+      "evidence_basis": "first_party_only",
+      "claims": [
+        {
+          "quote": "North Lab holds NVLAP accreditation 200001-0.",
+          "source_url": "https://lab.example/facilities/north",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "first_party",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "checked_urls": [
+        "https://lab.example/facilities/north",
+        "https://lab.example/quality",
+        "https://nvlap.example/records/200001-0"
+      ],
+      "finding_ids": [
+        "finding-003"
+      ],
+      "explanation": "North Lab states that it holds NVLAP accreditation 200001-0, but the registry record returned HTTP 503 twice. The Quality page gives a validity date of 2026-06-30, which has passed. That date alone does not show a lapse, because accreditations are renewed.",
+      "recommended_verification": "Check NVLAP record 200001-0 when the registry is available, and ask the supplier for the current accreditation period and scope for North Lab."
+    }
+  ],
+  "external_checks": [
+    {
+      "check_id": "check-001",
+      "kind": "registry",
+      "source_id": "fda-asca",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "evidence_basis": "external_registry",
+      "status": "match",
+      "first_party_claim": {
+        "quote": "North Lab is an FDA ASCA accredited testing laboratory, record TL-101.",
+        "source_url": "https://lab.example/facilities/north",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "North Lab",
+          "scope": "facility",
+          "legal_entity": "Example Testing LLC"
+        },
+        "evidence_source": "first_party",
+        "locator": null,
+        "page_number": null,
+        "temporal_context": "current"
+      },
+      "external_claims": [
+        {
+          "quote": "TL-101: North Lab, Example Testing LLC. Status: active.",
+          "source_url": "https://registry.example/records/TL-101",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "record_identifier": "TL-101",
+      "current_edition": null,
+      "reference_as_of": null,
+      "explanation": "The registry record matches the facility and number and shows active status."
+    },
+    {
+      "check_id": "check-002",
+      "kind": "registry",
+      "source_id": "fda-asca",
+      "entity_or_facility": {
+        "name": "South Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "evidence_basis": "external_registry",
+      "status": "mismatch",
+      "first_party_claim": {
+        "quote": "South Lab is an FDA ASCA accredited testing laboratory, record TL-101.",
+        "source_url": "https://lab.example/facilities/south",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "South Lab",
+          "scope": "facility",
+          "legal_entity": "Example Testing LLC"
+        },
+        "evidence_source": "first_party",
+        "locator": null,
+        "page_number": null,
+        "temporal_context": "current"
+      },
+      "external_claims": [
+        {
+          "quote": "TL-101: North Lab, Example Testing LLC. Status: active.",
+          "source_url": "https://registry.example/records/TL-101",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "North Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        },
+        {
+          "quote": "TL-102: South Lab, Example Testing LLC. Status: active.",
+          "source_url": "https://registry.example/records/TL-102",
+          "retrieved_at": "2026-12-01T18:00:00Z",
+          "entity_or_facility": {
+            "name": "South Lab",
+            "scope": "facility",
+            "legal_entity": "Example Testing LLC"
+          },
+          "evidence_source": "external_registry",
+          "locator": null,
+          "page_number": null,
+          "temporal_context": "current"
+        }
+      ],
+      "record_identifier": "TL-102",
+      "current_edition": null,
+      "reference_as_of": null,
+      "explanation": "The cited number TL-101 belongs to North Lab. South Lab's active record is TL-102."
+    },
+    {
+      "check_id": "check-003",
+      "kind": "registry",
+      "source_id": "nvlap",
+      "entity_or_facility": {
+        "name": "North Lab",
+        "scope": "facility",
+        "legal_entity": "Example Testing LLC"
+      },
+      "evidence_basis": "first_party_only",
+      "status": "unavailable",
+      "first_party_claim": {
+        "quote": "North Lab holds NVLAP accreditation 200001-0.",
+        "source_url": "https://lab.example/facilities/north",
+        "retrieved_at": "2026-12-01T18:00:00Z",
+        "entity_or_facility": {
+          "name": "North Lab",
+          "scope": "facility",
+          "legal_entity": "Example Testing LLC"
+        },
+        "evidence_source": "first_party",
+        "locator": null,
+        "page_number": null,
+        "temporal_context": "current"
+      },
+      "external_claims": [],
+      "record_identifier": "200001-0",
+      "current_edition": null,
+      "reference_as_of": null,
+      "explanation": "The registry record returned HTTP 503 on the request and on one retry. This is not evidence of a lapse."
+    }
+  ],
+  "link_checks": [],
+  "pdf_extractions": [],
+  "summary": "North Lab's FDA ASCA record TL-101 matches the registry, and its public page states a 5 business day turnaround for IEC 60601-1 testing. The South Lab page cites TL-101, which the registry assigns to North Lab; South Lab's record is TL-102. The pages checked do not state IEC 60601-1 testing for South Lab, and North Lab's NVLAP accreditation could not be checked because the registry was unavailable."
+}
