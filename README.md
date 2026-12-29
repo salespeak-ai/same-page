@@ -13,6 +13,7 @@ It runs inside the AI assistant you already use: Claude, Grok, or any agent that
 | Grok | Open the [Same Page bot](https://x.ai/bot/BrDgZVp_v3jBEUK7JMzvm), choose **Add to Grok Bot**, and type your website. |
 | Claude (claude.ai) | Download [`same-page-claude-skill.zip`](claude/same-page-claude-skill.zip), then in Claude open **Customize > Skills**, choose **Add > Upload skill**, and upload the zip. Start a new chat: "Check my company website: example.com". Claude loads the skill on its own. |
 | Claude Code | `/plugin marketplace add salespeak-ai/same-page`, then `/plugin install same-page@same-page`. |
+| Skills CLI | With Node.js 22.20 or later, run `npx skills add salespeak-ai/same-page --skill same-page`, then start a new agent session and ask it to check your website. |
 | Any other agent | Load [`same-page.md`](same-page.md) as the agent's instructions. The agent needs a tool that fetches a URL and returns the page text. |
 
 Same Page no longer runs in ChatGPT: OpenAI retired custom GPTs on December 11, 2026.
